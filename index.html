@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Soul Surf</title>
+    <style>
+        body { 
+            margin: 0; overflow: hidden; background: #001a33; 
+            font-family: 'Courier New', Courier, monospace; 
+        }
+        canvas { display: block; }
+        
+        #ui {
+            position: absolute; top: 20px; left: 20px;
+            color: #fff; pointer-events: none;
+            text-shadow: 1px 1px 0 #000;
+        }
+        h1 { margin: 0; color: #f4d03f; font-weight: 400; letter-spacing: 2px;}
+        .info { font-size: 14px; color: #aaa; margin-top:5px; }
+        
+        #minimap-box {
+            position: absolute; bottom: 20px; right: 20px;
+            width: 150px; height: 150px;
+            background: rgba(0, 10, 20, 0.8);
+            border: 2px solid #aaa;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+    <div id="ui">
+        <h1>SOUL SURF</h1>
+        <div class="info">SPEED: <span id="speed" style="color:white">0</span></div>
+    </div>
+
+    <div id="minimap-box">
+        <canvas id="minimap" width="150" height="150"></canvas>
+    </div>
+
+    <canvas id="gameCanvas"></canvas>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
